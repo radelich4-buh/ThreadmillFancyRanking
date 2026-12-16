@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0e12">
+<title>RUN IT DOWN // Style Rank Treadmill</title>
+<style>
+:root{--bg:#0a0e12;--c:#8fa3b0;--ink:#f1ead2;--steel:#6f93a5;--gold:#e6bf55}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 72% 42%,#4a5d6e 0%,#28363f 36%,#10171d 74%,#06090c 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 60% 45%,transparent 40%,rgba(0,0,0,.85) 100%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+#cr{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#cr path{fill:none;stroke-linejoin:bevel}
+#cr .a{stroke:rgba(205,232,245,.45);stroke-width:1.3}
+#cr .b{stroke:rgba(205,232,245,.22);stroke-width:.9}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+#fire{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;background:var(--c);mix-blend-mode:screen}
+.slash{position:fixed;left:0;width:100%;height:8px;pointer-events:none;z-index:9;opacity:0;background:linear-gradient(90deg,transparent,#fff 25%,#fff 75%,transparent);box-shadow:0 0 24px 6px rgba(150,220,255,.8)}
+#sl1{top:36%}#sl2{top:60%}
+.orbtop{position:fixed;top:12px;right:20px;z-index:6;display:flex;gap:8px;align-items:center;font:italic 700 clamp(16px,2.4vw,24px) Georgia,serif;color:var(--ink);text-shadow:0 2px 6px #000}
+.orb{display:inline-block;width:16px;height:22px;background:radial-gradient(circle at 35% 30%,#ffb0b0,#d1001f 45%,#4a0008);clip-path:polygon(50% 0,100% 28%,86% 100%,14% 100%,0 28%);vertical-align:middle;margin-right:6px}
+#app{position:relative;z-index:4;height:100%;overflow-y:auto;overflow-x:hidden;padding:18px 22px 96px;max-width:1240px;margin:0 auto}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.ttl h1{font:400 clamp(44px,7.5vw,92px)/.95 Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:3px;color:transparent;background:linear-gradient(180deg,#fff 10%,#dff4fb 40%,#7fb4c9 62%,#eafcff 100%);-webkit-background-clip:text;background-clip:text;transform:skew(-6deg);filter:url(#rough) drop-shadow(3px 4px 0 #05080a);display:inline-block}
+.ttl .m{font:italic 900 clamp(18px,2.6vw,28px) Georgia,serif;letter-spacing:2px;text-transform:uppercase;border-bottom:2px solid #c0242e;padding:2px 60px 4px 4px;margin-top:4px;display:block;width:max-content;max-width:100%;text-shadow:0 2px 4px #000}
+.ttl .m2{font:italic 700 14px Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#a9bdc8;margin:4px 0 22px 4px}
+.r2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 20px 9px 22px;margin:8px 0;background:linear-gradient(90deg,rgba(6,11,16,.88),rgba(6,11,16,.4));border-bottom:1px solid rgba(120,185,205,.7);clip-path:polygon(0 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px))}
+.r2>span{font:italic 700 clamp(15px,2vw,21px) Georgia,serif;color:#eef3ee;text-shadow:0 1px 3px #000}
+.r2 b{font:italic 700 clamp(20px,3vw,32px) Georgia,serif;color:var(--ink);text-shadow:0 2px 4px #000;white-space:nowrap}
+.r2 small{font-size:.5em;margin-left:6px;color:#9fb8c4;letter-spacing:1px}
+.r2.big{margin-top:22px;border-bottom-color:#c0242e}
+.r2.big>span{font-size:clamp(20px,3vw,32px);color:#cfe9f2}
+.r2.big b{font-size:clamp(26px,4.4vw,46px)}
+.bar{position:relative;height:10px;margin:-2px 0 30px;background:#04070a;border:1px solid #3d5766}
+#fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4a6a7a,var(--gold));box-shadow:0 0 12px rgba(230,191,85,.6)}
+#fill::after{content:"";position:absolute;right:0;top:-3px;bottom:-3px;width:3px;background:#fff;box-shadow:0 0 10px 2px #fff}
+.tk{position:absolute;top:0;bottom:0;width:1px;background:var(--steel)}
+.tk span{position:absolute;top:14px;left:-5px;font:italic 700 13px Georgia,serif;color:#9fb8c4}
+.rankbox{display:flex;flex-direction:column;align-items:center;padding-top:clamp(40px,7vw,90px)}
+.ring{position:relative;width:clamp(220px,34vw,360px);aspect-ratio:1}
+.ring .rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ring .tr{stroke:rgba(120,160,180,.25)}
+.ring .pg{stroke:var(--c);filter:drop-shadow(0 0 6px var(--c));transition:stroke .3s}
+.ring.decay .pg{animation:fl .5s steps(2) infinite}
+@keyframes fl{50%{opacity:.4}}
+#rkw{position:absolute;inset:0;display:grid;place-items:center}
+.rkin{display:grid;animation:bob 2.4s ease-in-out infinite}
+#rk,#rk2{grid-area:1/1;font:400 clamp(130px,22vw,250px)/1 Impact,"Arial Black",sans-serif;transform:skew(-4deg);filter:url(#rough);text-align:center}
+#rk{color:transparent;background:linear-gradient(165deg,#fff4b8 0%,#f1cd62 22%,#b98a22 45%,#7b520e 52%,#e6bf55 70%,#fff0a6 82%,#a87a1c 100%);background-size:100% 220%;-webkit-background-clip:text;background-clip:text}
+#rk2{color:#5a3f0d;-webkit-text-stroke:3px #120b02;text-shadow:1px 1px 0 #3a2807,2px 2px 0 #3a2807,3px 3px 0 #2a1c05,4px 4px 0 #2a1c05,5px 5px 0 #1d1303,6px 6px 0 #1d1303,7px 7px 0 #120b02,8px 8px 0 #120b02,10px 14px 26px rgba(0,0,0,.85)}
+#rk.l2,#rk2.l2{font-size:clamp(105px,17vw,195px);letter-spacing:-0.04em}
+#rk.l3,#rk2.l3{font-size:clamp(68px,11.5vw,128px);letter-spacing:-0.06em}
+#rk.sss{animation:shine 1.4s linear infinite}
+@keyframes shine{0%{background-position:0 0}100%{background-position:0 220%}}
+@keyframes bob{50%{transform:translateY(-6px) scale(1.03)}}
+#rn{margin-top:6px;font:italic 900 clamp(16px,2.6vw,26px) Georgia,serif;letter-spacing:3px;text-transform:uppercase;color:#efe3b4;text-shadow:0 2px 6px #000;border-top:2px solid var(--gold);padding-top:6px;text-align:center;max-width:92vw}
+#rn.sss{animation:blink .4s steps(2) infinite}
+@keyframes blink{50%{color:#fff}}
+.ring.rage #rkw{animation:jit .09s steps(2) infinite}
+@keyframes jit{0%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(7,12,17,.95);border-top:1px solid #4b6b7b;transform:translateY(calc(100% - 46px));transition:transform .3s;max-height:80vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0)}
+#panel.open{transform:none}
+#tg{width:100%;height:46px;background:none;border:0;color:var(--ink);font:italic 700 18px Georgia,serif;letter-spacing:3px;cursor:pointer;text-transform:uppercase}
+#tg:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pi{max-width:1100px;margin:0 auto;padding:8px 20px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px}
+.sl label{display:flex;justify-content:space-between;font:italic 700 15px Georgia,serif;color:var(--ink)}
+.sl label b{color:var(--gold);font:italic 700 20px Georgia,serif}
+.lbl{font:italic 700 14px Georgia,serif;color:#9fb8c4}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.b{font:italic 700 15px Georgia,serif;letter-spacing:1px;background:#14212b;color:var(--ink);border:1px solid #3e5a69;padding:8px 16px;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+button.b:hover{background:#2b4250}
+button.b.on{background:var(--gold);color:#000}
+#st,#st2{font:italic 14px Georgia,serif;color:#a8bcc6}
+.row input[type=number]{width:70px;background:#050a0e;color:var(--ink);border:1px solid #3e5a69;padding:6px;font:inherit}
+@media(max-width:760px){.stage{grid-template-columns:1fr}.rankbox{order:-1;padding-top:50px}}
+@media(prefers-reduced-motion:reduce){.rkin,#rn,#rk.sss,.ring.rage #rkw{animation:none!important}}
+.r2 b{margin-left:auto}
+.adj{display:flex;gap:8px;margin-left:10px;align-self:center}
+.adj button{width:52px;height:44px;font:900 30px/1 Georgia,serif;background:#14212b;color:var(--ink);border:1px solid #3e5a69;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.adj button:active{background:var(--gold);color:#000}
+@media(max-width:480px){.adj button{width:44px}.r2{padding-left:16px;padding-right:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+<svg id="cr"></svg>
+<canvas id="fx"></canvas><canvas id="fire"></canvas><div id="flash"></div><div class="slash" id="sl1"></div><div class="slash" id="sl2"></div>
+<div class="orbtop"><i class="orb"></i><span id="orbs2">0</span></div>
+<main id="app"><div class="stage">
+  <section class="left">
+    <div class="ttl"><h1>Run it down</h1><span class="m">Mission: Treadmill</span><div class="m2">Live run</div></div>
+    <div class="r2"><span>Style Meter</span><b id="eff">0</b></div>
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <div class="r2"><span>Total Stylish Pts</span><b id="pts">0</b></div>
+    <div class="r2"><span>Distance</span><b><span id="dist">0.00</span><small>km</small></b></div>
+    <div class="r2"><span>Elapsed Time</span><b id="time">00:00</b></div>
+    <div class="r2"><span>Calories Burned</span><b><span id="kcal">0</span><small>kcal</small></b></div>
+    <div class="r2"><span>Speed</span><b><span id="rs">0.0</span><small>km/h</small></b><span class="adj"><button data-t="sp" data-d="-0.1" aria-label="decrease">&minus;</button><button data-t="sp" data-d="0.1" aria-label="increase">+</button></span></div>
+    <div class="r2"><span>Incline</span><b><span id="ri">0.0</span><small>%</small></b><span class="adj"><button data-t="in" data-d="-0.5" aria-label="decrease">&minus;</button><button data-t="in" data-d="0.5" aria-label="increase">+</button></span></div>
+    <div class="r2"><span>Heart Rate</span><b><span id="rh">60</span><small>bpm</small></b><span class="adj"><button data-t="hr" data-d="-1" aria-label="decrease">&minus;</button><button data-t="hr" data-d="1" aria-label="increase">+</button></span></div>
+    <div class="r2 big"><span>Total Red Orbs</span><b><i class="orb"></i><span id="orbs">0</span></b></div>
+  </section>
+  <section class="rankbox">
+    <div class="ring" id="ring">
+      <svg class="rg" viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="92" fill="none" stroke-width="4"/><circle class="pg" id="pg" cx="100" cy="100" r="92" fill="none" stroke-width="4" stroke-dasharray="578.05" stroke-dashoffset="578.05"/></svg>
+      <div id="rkw"><div class="rkin"><div id="rk2">F</div><div id="rk">F</div></div></div>
+    </div>
+    <div id="rn">Faltering</div>
+  </section>
+</div></main>
+
+<aside id="panel">
+  <button id="tg" aria-expanded="false">&#9650; Controls</button>
+  <div class="pi">
+    <div class="sl"><label for="sp">Speed <b><span id="spv">0.0</span> km/h</b></label><input id="sp" type="range" min="0" max="23" step="0.1" value="0"></div>
+    <div class="sl"><label for="in">Incline <b><span id="inv">0.0</span> %</b></label><input id="in" type="range" min="0" max="15" step="0.5" value="0"></div>
+    <div class="sl"><label for="hr">Heart rate <b><span id="hrv">60</span> bpm</b></label><input id="hr" type="range" min="60" max="200" step="1" value="60"></div>
+    <div class="row" id="presets"></div>
+    <div class="row">
+      <button class="b" id="ble">Web Bluetooth FTMS</button><button class="b" id="hrb">Heart-rate strap</button>
+      <button class="b on" id="snd">Sound: on</button>
+      <button class="b" id="rst">Reset run</button>
+      <label class="lbl" for="wt">Weight kg</label><input id="wt" type="number" min="30" max="200" value="75">
+      <span id="st">FTMS: not connected</span><span id="st2"></span>
+    </div>
+  </div>
+</aside>
+
+<script>
+const $=id=>document.getElementById(id);
+const R=[
+ {l:'F',n:'Faltering',t:0,c:'#8a8a94'},{l:'D',n:'Decent',t:12,c:'#22d3ff'},
+ {l:'C',n:'Cruising',t:25,c:'#3dffb5'},{l:'B',n:'Brisk',t:40,c:'#c6ff3d'},
+ {l:'A',n:'Adrenaline',t:55,c:'#ffb02e'},{l:'S',n:'Sensational!',t:70,c:'#ff4d2e'},
+ {l:'SS',n:'Superhuman!',t:82,c:'#ff2e93'},{l:'SSS',n:"SMOKIN' SEXY SPRINT!",t:92,c:'#ffe14d'}];
+const s={speed:0,inc:0,hr:60,meter:0,eff:0,dist:0,pts:0,t:0,kcal:0,rank:0,ble:false,rgb:'138,138,148'};
+
+/* ---------- tick marks on style meter ---------- */
+/* F at 0% plus the rest */
+(function(){const e=document.createElement('div');e.className='tk';e.style.left='0%';e.innerHTML='<span>F</span>';$('bar').appendChild(e)})();
+R.forEach(r=>{if(!r.t)return;const e=document.createElement('div');e.className='tk';e.style.left=r.t+'%';e.innerHTML='<span>'+r.l+'</span>';$('bar').appendChild(e)});
+
+/* ---------- effort: speed curve x incline multiplier x HR-zone multiplier ---------- */
+function zone(hr){return hr<100?0:hr<120?1:hr<140?2:hr<160?3:hr<180?4:5}
+function effort(){
+  if(s.speed<=0.2)return 0;
+  const base=Math.pow(s.speed/23,.9)*100;
+  const incM=1+s.inc*0.045;
+  const hrM=.75+zone(s.hr)*.1;
+  return Math.min(100,base*incM*hrM/1.45);
+}
+
+/* ---------- audio (all synthesized) ---------- */
+let ac,nb,mute=false;
+function A(){
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();
+    nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){}}
+  if(ac&&ac.state==='suspended')ac.resume();return ac;
+}
+function tone(f,t,d,type,v,f2){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05);
+}
+function whoosh(t,d,v){
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=nb;
+  f.type='bandpass';f.Q.value=2.5;f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(5000,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  n.connect(f).connect(g).connect(ac.destination);n.start(t);n.stop(t+d+.05);
+}
+function chime(base,n,t,step){
+  const sc=[1,1.25,1.5,2,2.5,3];
+  for(let i=0;i<n;i++){const f=base*sc[i%sc.length];tone(f,t+i*step,.35,'square',.07);tone(f*2,t+i*step,.45,'triangle',.08)}
+}
+function bass(t){tone(160,t,1,'sine',.9,30);tone(80,t,.8,'sawtooth',.18,28)}
+function sfx(kind,idx){
+  if(mute||!A())return;const t=ac.currentTime+.02;
+  if(kind==='up'){whoosh(t,.35+idx*.03,.35);chime(330*Math.pow(1.09,idx),3+Math.min(idx,3),t+.18,.075);if(idx>=5)bass(t+.1)}
+  else if(kind==='sss'){whoosh(t,1.1,.6);bass(t+.35);chime(523,6,t+.5,.09);chime(784,6,t+.95,.07);tone(1568,t+1.4,.9,'triangle',.12)}
+  else if(kind==='down'){tone(420,t,.3,'triangle',.1,160)}
+}
+
+/* ---------- FX ---------- */
+const app=$('app');
+function shake(m){app.animate([{transform:'translate(0)'},{transform:`translate(${m}px,${-m}px) rotate(.3deg)`},{transform:`translate(${-m}px,${m/2}px)`},{transform:`translate(${m/2}px,${m}px) rotate(-.3deg)`},{transform:`translate(${-m/2}px,${-m/2}px)`},{transform:'translate(0)'}],{duration:480,easing:'ease-out'})}
+function slash(el,d,dl){el.animate([{transform:`translateX(-110%) rotate(${d}deg)`,opacity:1},{transform:`translateX(110%) rotate(${d}deg)`,opacity:1,offset:.75},{transform:`translateX(110%) rotate(${d}deg)`,opacity:0}],{duration:450,delay:dl,easing:'cubic-bezier(.8,0,.2,1)'})}
+function levelFx(idx,sss){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  fireBurst(40+idx*30);slash($('sl1'),-16,0);if(idx>=5)slash($('sl2'),12,130);
+  $('flash').animate([{opacity:sss?1:.6},{opacity:0}],{duration:sss?900:450,easing:'ease-out'});
+  shake(Math.min(24,4+idx*3));
+  $('rkw').animate([{transform:'scale(2.5) rotate(-14deg)',opacity:0},{transform:'scale(.88) rotate(4deg)',opacity:1,offset:.55},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,1.4,.4,1)'});
+}
+
+/* speed lines on screen edges, intensity from rank */
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,D,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;D=Math.hypot(W,H)/2}addEventListener('resize',rs);rs();
+const np=()=>({a:Math.random()*6.283,r:D*(.5+Math.random()*.55),v:2+Math.random()*5,l:30+Math.random()*120,w:1+Math.random()*2.5});
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function lines(){
+  requestAnimationFrame(lines);cx.clearRect(0,0,W,H);
+  if(reduced)return;
+  const I=Math.max(0,(s.rank-2)/5);if(!I)return;
+  const n=Math.floor(15+I*90);while(P.length<n)P.push(np());P.length=n;
+  cx.save();cx.translate(W/2,H/2);cx.lineCap='round';
+  for(const p of P){
+    p.r+=p.v*(.5+I*1.6);if(p.r>D*1.05){Object.assign(p,np(),{r:D*.5})}
+    const len=p.l*(.4+I),al=Math.min(1,(p.r-D*.5)/(D*.5))*(.25+I*.5);
+    cx.strokeStyle=`rgba(${s.rgb},${al})`;cx.lineWidth=p.w;
+    cx.beginPath();cx.moveTo(Math.cos(p.a)*p.r,Math.sin(p.a)*p.r);cx.lineTo(Math.cos(p.a)*(p.r+len),Math.sin(p.a)*(p.r+len));cx.stroke();
+  }
+  cx.restore();
+}
+lines();
+
+/* ---------- simulation tick ---------- */
+let last=performance.now();
+function tick(){
+  const now=performance.now(),dt=Math.min((now-last)/1000,1);last=now;
+  const e=effort();s.eff=e;
+  if(e>s.meter)s.meter=Math.min(e,s.meter+((e-s.meter)*.35+2)*dt);
+  else s.meter=Math.max(e,s.meter-4*dt);              // slow drain
+  if(s.speed>0){
+    s.t+=dt;s.dist+=s.speed*dt/3600;s.pts+=s.eff*dt*3.2;
+    const v=s.speed*1000/60,g=s.inc/100,w=+$('wt').value||75;
+    const vo2=s.speed<8?.1*v+1.8*v*g+3.5:.2*v+.9*v*g+3.5;   // ACSM walking / running
+    s.kcal+=vo2*w/1000*5*dt/60;
+  }
+  // rank with hysteresis
+  const old=s.rank;
+  while(s.rank<7&&s.meter>=R[s.rank+1].t)s.rank++;
+  while(s.rank>0&&s.meter<R[s.rank].t-2)s.rank--;
+  if(s.rank>old){const sss=s.rank===7;sfx(sss?'sss':'up',s.rank);levelFx(s.rank,sss)}
+  else if(s.rank<old)sfx('down',s.rank);
+  render(e<s.meter-.2);
+}
+function fmt(t){t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,p=n=>String(n).padStart(2,'0');return(h?h+':':'')+p(m)+':'+p(x)}
+function render(decay){
+  const r=R[s.rank],hi=s.rank<7?R[s.rank+1].t:100,p=Math.max(0,Math.min(1,(s.meter-r.t)/(hi-r.t)));
+  const rt=document.documentElement.style;rt.setProperty('--c',r.c);
+  s.rgb=[1,3,5].map(i=>parseInt(r.c.substr(i,2),16)).join(',');
+  const k=$('rk');if(k.textContent!==r.l){k.textContent=r.l;$('rk2').textContent=r.l;buildCracks()}
+  k.className='l'+r.l.length+(s.rank===7?' sss':'');$('rk2').className='l'+r.l.length;
+  $('rn').textContent=r.n;$('rn').className=s.rank===7?'sss':'';
+  $('pg').style.strokeDashoffset=578.05*(1-p);
+  $('ring').classList.toggle('decay',decay&&s.rank>0);$('ring').classList.toggle('hi',s.rank>=5);$('ring').classList.toggle('rage',s.rank>=6);s.prog=p;
+  $('fill').style.width=s.meter+'%';$('eff').textContent=Math.round(s.eff)+' EFFORT';
+  $('dist').textContent=s.dist.toFixed(2);$('time').textContent=fmt(s.t);$('kcal').textContent=Math.round(s.kcal);
+  const ob=Math.floor(s.pts*5+s.dist*1000);$('pts').textContent=Math.floor(s.pts);$('orbs').textContent=ob;$('orbs2').textContent=ob;$('rs').textContent=s.speed.toFixed(1);$('ri').textContent=s.inc.toFixed(1);$('rh').textContent=Math.round(s.hr);
+}
+setInterval(tick,100);
+
+/* ---------- controls ---------- */
+function setIn(id,v,lab,d){$(id).value=v;$(lab).textContent=(+v).toFixed(d)}
+function setAll(sp,inc,hr){
+  s.speed=Math.max(0,Math.min(23,sp));s.inc=Math.max(0,Math.min(15,inc));s.hr=Math.max(60,Math.min(200,hr));
+  setIn('sp',s.speed,'spv',1);setIn('in',s.inc,'inv',1);setIn('hr',s.hr,'hrv',0);
+}
+$('sp').oninput=e=>{A();s.speed=+e.target.value;$('spv').textContent=s.speed.toFixed(1)};
+$('in').oninput=e=>{s.inc=+e.target.value;$('inv').textContent=s.inc.toFixed(1)};
+$('hr').oninput=e=>{s.hr=+e.target.value;$('hrv').textContent=s.hr};
+[['Idle',0,0,60],['Walk',5,1,95],['Jog',9,2,135],['Run',13,3,158],['Sprint',20,5,185],['Max',23,15,200]].forEach(([n,a,b,c])=>{
+  const x=document.createElement('button');x.className='b';x.textContent=n;x.onclick=()=>{A();setAll(a,b,c)};$('presets').appendChild(x)});
+$('tg').onclick=()=>{
+  const o=$('panel').classList.toggle('open');
+  $('tg').setAttribute('aria-expanded',o);
+  $('tg').innerHTML=(o?'&#9660;':'&#9650;')+' Controls';
+  // Keep main stats visible above the open panel
+  $('app').style.paddingBottom = o ? 'min(55vh, 420px)' : '96px';
+};
+$('snd').onclick=e=>{mute=!mute;A();e.target.textContent='Sound: '+(mute?'off':'on');e.target.classList.toggle('on',!mute)};
+$('rst').onclick=()=>{Object.assign(s,{meter:0,dist:0,pts:0,t:0,kcal:0,rank:0});setAll(0,0,60)};
+
+/* ---------- Web Bluetooth FTMS (Treadmill Data 0x2ACD) ---------- */
+function onFTMS(e){
+  const v=e.target.value;let o=0,sp=s.speed,inc=s.inc,hr=s.hr;const f=v.getUint16(o,true);o+=2;
+  if(!(f&1)){sp=v.getUint16(o,true)/100;o+=2}   // instantaneous speed, 0.01 km/h
+  if(f&2)o+=2;                                    // average speed
+  if(f&4)o+=3;                                    // total distance
+  if(f&8){inc=v.getInt16(o,true)/10;o+=4}         // inclination 0.1% + ramp angle
+  if(f&16)o+=4;if(f&32)o+=1;if(f&64)o+=1;if(f&128)o+=5;  // elevation, paces, energy
+  if(f&256){hr=v.getUint8(o);o+=1}                // heart rate
+  setAll(sp,Math.max(0,inc),hr>0?hr:s.hr);
+}
+$('ble').onclick=async()=>{
+  A();const st=$('st');
+  if(!navigator.bluetooth){st.textContent='FTMS: Web Bluetooth not available (needs Chrome/Edge, HTTPS or localhost, and a compatible treadmill).';return}
+  try{
+    st.textContent='FTMS: scanning…';
+    const d=await navigator.bluetooth.requestDevice({filters:[{services:[0x1826]}]});
+    d.addEventListener('gattserverdisconnected',()=>{s.ble=false;st.textContent='FTMS: disconnected. Use sliders or +/- buttons.'});
+    const srv=await d.gatt.connect(),svc=await srv.getPrimaryService(0x1826),ch=await svc.getCharacteristic(0x2acd);
+    ch.addEventListener('characteristicvaluechanged',onFTMS);await ch.startNotifications();
+    s.ble=true;st.textContent='FTMS: live from '+(d.name||'treadmill');
+  }catch(err){st.textContent='FTMS: '+(err.name==='NotFoundError'?'no device chosen':err.message)}
+};
+addEventListener('pointerdown',()=>A(),{once:true});
+
+/* ---------- cracked glass: more shattered as rank climbs ---------- */
+function buildCracks(){
+  const b=$('ring').getBoundingClientRect(),cx=b.left+b.width/2||innerWidth*.72,cy=b.top+b.height/2||innerHeight*.42;
+  const n=10+s.rank*3,RK=[50,115,195,300,430,590,790,1030,1320],pts=[];let d='',r='';
+  for(let i=0;i<n;i++){const a=i/n*6.283+(Math.random()-.5)*.35;pts.push(RK.map(R=>{const aa=a+(Math.random()-.5)*.12,rr=R*(.9+Math.random()*.2);return[cx+Math.cos(aa)*rr,cy+Math.sin(aa)*rr]}))}
+  pts.forEach(c=>{d+=`M${cx|0} ${cy|0}`+c.map(q=>`L${q[0]|0} ${q[1]|0}`).join('')});
+  for(let k=0;k<RK.length-1;k++)for(let i=0;i<n;i++)if(Math.random()<.7){const a=pts[i][k],c=pts[(i+1)%n][k];r+=`M${a[0]|0} ${a[1]|0}L${((a[0]+c[0])/2+(Math.random()-.5)*14)|0} ${((a[1]+c[1])/2+(Math.random()-.5)*14)|0}L${c[0]|0} ${c[1]|0}`}
+  $('cr').innerHTML=`<path class="b" d="${r}"/><path class="a" d="${d}"/>`;
+  $('cr').animate([{filter:'brightness(4)'},{filter:'brightness(1)'}],{duration:600,easing:'ease-out'});
+}
+addEventListener('resize',buildCracks);
+
+/* ---------- fire behind the rank: grows and rages with rank ---------- */
+const fc=$('fire'),fg=fc.getContext('2d');let FW,FH,F=[],fi=0,acc=0;
+function fsz(){FW=fc.width=innerWidth;FH=fc.height=innerHeight}addEventListener('resize',fsz);fsz();
+function fctr(){const b=$('ring').getBoundingClientRect();return[b.left+b.width/2,b.top+b.height*.56,b.width*.34]}
+function mk(c,I,burst){
+  const a=Math.PI*(-.12+Math.random()*1.24),k=burst?1.8:1,sp=Math.random()<.04+I*.16;
+  return{x:c[0]+Math.cos(a)*c[2]*(.6+Math.random()*.5),y:c[1]+Math.sin(a)*c[2]*.8,
+    vx:(Math.cos(a)*(.4+I)+(Math.random()-.5)*(.6+I*2.4))*k*(sp?1.8:1),
+    vy:-(1+I*3.4)*(.5+Math.random()*.9)*k*(sp?1.7:1),
+    t:0,L:(sp?26:34+I*48)*(.7+Math.random()*.6),s:sp?1.2+Math.random()*2:(5+I*21)*(.5+Math.random()*.8),sp,ph:Math.random()*6.3};
+}
+function fcol(f,rk){return rk===7?[185+f*110,88-f*48]:rk===6?[48-f*85,72-f*28]:[58-f*58,62-f*20]}
+function fireBurst(n){const c=fctr();for(let i=0;i<n&&F.length<1100;i++)F.push(mk(c,Math.max(fi,.4),true))}
+function fireLoop(){
+  requestAnimationFrame(fireLoop);fg.clearRect(0,0,FW,FH);
+  if(reduced){F.length=0;fi=0;return}
+  const tg=s.rank?Math.min(1,(s.rank+(s.prog||0))/7):0;fi+=(tg-fi)*.04;
+  if(fi<.005&&!F.length)return;
+  const c=fctr();acc+=fi*fi*34+fi*3;let n=Math.floor(acc);acc-=n;
+  while(n-->0&&F.length<900)F.push(mk(c,fi,false));
+  fg.globalCompositeOperation='lighter';
+  const gr=fg.createRadialGradient(c[0],c[1],0,c[0],c[1],c[2]*(1.6+fi*1.6));
+  gr.addColorStop(0,`rgba(${s.rgb},${.28*fi})`);gr.addColorStop(1,'rgba(0,0,0,0)');
+  fg.fillStyle=gr;fg.fillRect(c[0]-c[2]*4,c[1]-c[2]*4,c[2]*8,c[2]*8);
+  for(let i=F.length-1;i>=0;i--){
+    const p=F[i];p.t++;const f=p.t/p.L;if(f>=1||p.y<-100){F.splice(i,1);continue}
+    p.x+=p.vx+Math.sin(p.t*.22+p.ph)*(.3+fi*1.5);p.y+=p.vy;p.vy*=p.sp?.99:1.004;
+    const hl=p.sp?[50,90]:fcol(f,s.rank),r=p.s*(p.sp?1:1-f*.75),a=p.sp?1-f:(1-f)*(.22+fi*.4);
+    fg.fillStyle=`hsla(${hl[0]},100%,${hl[1]}%,${a})`;fg.beginPath();fg.arc(p.x,p.y,Math.max(.5,r),0,6.283);fg.fill();
+  }
+}
+fireLoop();
+
+/* ---------- big +/- buttons (tap or hold) ---------- */
+function nudge(t,d){A();const r=v=>Math.round(v*10)/10;setAll(t==='sp'?r(s.speed+d):s.speed,t==='in'?r(s.inc+d):s.inc,t==='hr'?s.hr+d:s.hr)}
+document.querySelectorAll('.adj button').forEach(b=>{
+  let t1,t2,n;const go=()=>{n++;nudge(b.dataset.t,+b.dataset.d*(n>14?5:1))};
+  const stop=()=>{clearTimeout(t1);clearInterval(t2)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();n=0;go();t1=setTimeout(()=>{t2=setInterval(go,90)},380)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+});
+
+/* ---------- Bluetooth heart-rate strap (standard 0x180D) ---------- */
+$('hrb').onclick=async()=>{
+  A();const st=$('st2');
+  if(!navigator.bluetooth){st.textContent='HR strap: Web Bluetooth not available (Chrome/Edge + HTTPS/localhost).';return}
+  try{
+    st.textContent='HR strap: scanning…';
+    const d=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});
+    d.addEventListener('gattserverdisconnected',()=>{st.textContent='HR strap: disconnected. Use +/- or the slider.'});
+    const sv=await d.gatt.connect(),sc=await sv.getPrimaryService('heart_rate'),ch=await sc.getCharacteristic('heart_rate_measurement');
+    ch.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value,hr=(v.getUint8(0)&1)?v.getUint16(1,true):v.getUint8(1);if(hr>0)setAll(s.speed,s.inc,hr)});
+    await ch.startNotifications();st.textContent='HR strap: live from '+(d.name||'strap');
+  }catch(err){st.textContent='HR strap: '+(err.name==='NotFoundError'?'no device chosen':err.message)}
+};
+if(!navigator.bluetooth){const e=$('st2');if(e)e.textContent='Bluetooth unavailable here — use the +/- buttons or sliders for heart rate.'}
+render(false);
+</script>
+</body>
+</html>
